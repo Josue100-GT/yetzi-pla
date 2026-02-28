@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yetzi_plannergt | Wedding Planner</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root { --primario: #2c3e50; --acento: #d4af37; --fondo: #ffffff; --texto: #555; }
+        body { font-family: 'Montserrat', sans-serif; margin: 0; background-color: var(--fondo); color: var(--texto); }
+        header { text-align: center; padding: 50px 20px; border-bottom: 1px solid #f0f0f0; }
+        .logo { font-family: 'Playfair Display', serif; font-size: 2.2rem; color: var(--primario); letter-spacing: 3px; margin: 0; }
+        .container { max-width: 700px; margin: 0 auto; padding: 20px; }
+        .card { background: #fff; padding: 25px; border: 1px solid #eee; margin-bottom: 30px; text-align: center; }
+        .btn { background: var(--primario); color: white; padding: 12px 20px; border: none; cursor: pointer; text-decoration: none; display: inline-block; width: 100%; box-sizing: border-box; margin-top: 10px; text-transform: uppercase; font-size: 0.9rem; letter-spacing: 1px; }
+        .btn-wa { background: #25d366; }
+        .btn-call { background: #3498db; }
+        .insta-link { color: var(--primario); text-decoration: none; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 15px; }
+        .aviso { font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; color: var(--acento); margin-top: 20px; font-weight: bold; }
+        input, select { width: 100%; padding: 12px; margin: 8px 0; border: 1px solid #ddd; box-sizing: border-box; font-family: inherit; }
+    </style>
+</head>
+<body>
+
+<header>
+    <p class="logo">yetzi_plannergt</p>
+    <a href="https://instagram.com/yetzi_plannergt" target="_blank" class="insta-link">
+        <i class="fab fa-instagram"></i> @yetzi_plannergt
+    </a>
+    <p class="aviso">Todo bajo reservación</p>
+</header>
+
+<div class="container">
+    <div class="card">
+        <h3 style="font-family: 'Playfair Display'; font-size: 1.8rem; margin-top: 0;">Agendar Cita de Asesoría</h3>
+        <p style="margin-bottom: 20px;">Permítenos ayudarte a planificar el día más importante de tu vida.</p>
+        
+        <input type="text" id="nombre" placeholder="Nombre de la novia o novio">
+        <input type="date" id="fecha">
+        <select id="servicio">
+            <option value="Asesoría Inicial">Asesoría Inicial</option>
+            <option value="Planificación Integral">Planificación Integral</option>
+            <option value="Coordinación del Día B">Coordinación del Día B</option>
+        </select>
+        
+        <button class="btn btn-wa" onclick="enviarWA()">
+            <i class="fab fa-whatsapp"></i> Solicitar Cita por WhatsApp
+        </button>
+        
+        <div style="margin-top: 20px; display: grid; grid-template-columns: 1fr; gap: 10px;">
+            <a href="tel:+50254608276" class="btn btn-call">
+                <i class="fas fa-phone"></i> Llamar al 5460-8276
+            </a>
+        </div>
+    </div>
+</div>
+
+<script>
+    function enviarWA() {
+        const n = document.getElementById('nombre').value;
+        const f = document.getElementById('fecha').value;
+        const s = document.getElementById('servicio').value;
+        
+        if(!n || !f) {
+            alert("Por favor, completa tu nombre y la fecha deseada.");
+            return;
+        }
+
+        const msg = `Hola Yetzi_plannergt, soy ${n}. Me gustaría reservar una cita de ${s} para el día ${f}. Quedo atenta a tu confirmación.`;
+        window.open(`https://wa.me/50254608276?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+</script>
+
+</body>
+</html>
+</script>
+</body>
+</html>
